@@ -45,6 +45,14 @@
       "label": "交接状态"
     },
     {
+      "name": "schedule_rank",
+      "label": "当日排班位次"
+    },
+    {
+      "name": "schedule_status",
+      "label": "排班结果"
+    },
+    {
       "name": "receipt",
       "label": "钥匙回单"
     }
@@ -94,6 +102,30 @@
         "reviewer"
       ],
       "success": "已写入"
+    },
+    {
+      "name": "set_quota",
+      "label": "设名额 · 当日排班重排",
+      "path": "/key_handoffs/set-quota",
+      "fields": [
+        {
+          "name": "day",
+          "label": "排班日期（日期）",
+          "kind": "text",
+          "initial": "2090-04-05"
+        },
+        {
+          "name": "quota",
+          "label": "名额",
+          "kind": "int",
+          "initial": 3
+        }
+      ],
+      "help": "已领钥匙的复约先留位；其余按签认估计数从高到低，同房只排一单，同分按复约号。名额少于已领钥匙单数会退回，候补单不能签出钥匙。",
+      "roles": [
+        "reviewer"
+      ],
+      "success": "已重排"
     },
     {
       "name": "release_key",
